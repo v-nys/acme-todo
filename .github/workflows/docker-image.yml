@@ -1,0 +1,14 @@
+name: opdracht1
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+
+  displayinfo:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - run: uname
