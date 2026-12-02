@@ -12,3 +12,6 @@ jobs:
 
     steps:
     - run: uname
+    - run: whoami
+    - run: hostname
+    - run: ls
