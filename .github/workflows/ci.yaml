@@ -6,9 +6,6 @@ on:
   pull_request:
     branches: [ "main" ]
 
-env:
-  registry: ghcr.io
-
 jobs:
 
   run_tests:
@@ -31,6 +28,10 @@ jobs:
     - run: "cd acme-todo && npm run test"
 
   build:
+
+    env:
+      registry: ghcr.io
+
     # anders zou dit ook on pull request gebeuren
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
