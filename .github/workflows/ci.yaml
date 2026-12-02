@@ -9,29 +9,30 @@ on:
 
 jobs:
 
-  displayinfo:
-
-    runs-on: ubuntu-latest
-
-    steps:
-    - run: uname
-    - run: whoami
-    - run: hostname
-    - run: pwd
-    - run: ls
-
   run_tests:
-
     runs-on: ubuntu-latest
     strategy:
       matrix:
         version: ['22.0.0', '24.0.0']
     permissions:
       contents: read
-
     steps:
+    - run: uname
+    - run: whoami
+    - run: hostname
+    - run: pwd
+    - run: ls
     - uses: actions/checkout@v7
     - uses: actions/setup-node@v7
       with:
         node-version: ${{ matrix.version }}
     - run: "cd acme-todo && npm run test"
+
+  build:
+    runs-on: ubuntu-latest
+    needs:
+      - run_tests
+    steps:
+    - uses: actions/checkout@v4
+    - name: Build the Docker image
+      run: "cd acme-todo && docker build . --file Dockerfile --tag acme-todo:$(date +%s)"
