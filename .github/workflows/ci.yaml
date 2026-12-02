@@ -17,6 +17,7 @@ jobs:
     - run: uname
     - run: whoami
     - run: hostname
+    - run: pwd
     - run: ls
 
   run_tests:
