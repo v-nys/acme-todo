@@ -29,6 +29,8 @@ jobs:
     - run: "cd acme-todo && npm run test"
 
   build:
+    # anders zou dit ook on pull request gebeuren
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     needs:
       - run_tests
